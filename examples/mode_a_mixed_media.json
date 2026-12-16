@@ -1,0 +1,46 @@
+{
+  "fps": 60,
+  "duration": 2.0,
+  "width": 1080,
+  "height": 1440,
+  "camera": {
+    "ax": 13.0,
+    "ay": 4.0,
+    "fx": 1,
+    "fy": 2,
+    "dolly": 0.014,
+    "dolly_freq": 1,
+    "zoom": "auto"
+  },
+  "layers": [
+    {
+      "name": "01_window_scenery_photo",
+      "kind": "extend",
+      "depth": -1.45,
+      "motions": [
+        { "type": "extend_scroll", "direction": -1, "cycles": 1 }
+      ]
+    },
+    {
+      "name": "02_sketch_train_interior",
+      "kind": "plate",
+      "holes": true,
+      "depth": 0.25,
+      "motions": [
+        { "type": "line_boil", "amp": 1.9, "steps": 14, "scale": 24.0, "seed": 11 },
+        { "type": "jolt_bounce", "ay": 5.0, "ax": 1.2, "freq": 4 },
+        { "type": "sheen", "alpha": 0.16, "width": 0.15, "angle_deg": 28, "freq": 1 }
+      ]
+    },
+    {
+      "name": "03_sketch_passenger",
+      "kind": "cutout",
+      "depth": 0.95,
+      "motions": [
+        { "type": "line_boil", "amp": 1.9, "steps": 14, "scale": 22.0, "seed": 23 },
+        { "type": "jolt_bounce", "ay": 5.5, "ax": 1.2, "freq": 4 },
+        { "type": "cloth_ripple", "amp": 10.0, "freq": 2, "anchor": "top", "box": [0.30, 0.36, 0.52, 0.56] }
+      ]
+    }
+  ]
+}

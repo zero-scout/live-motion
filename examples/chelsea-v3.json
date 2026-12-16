@@ -1,0 +1,258 @@
+{
+  "fps": 60,
+  "duration": 2.5,
+  "width": 1080,
+  "height": 720,
+  "camera": {
+    "ax": 5,
+    "ay": 1.5,
+    "fx": 1,
+    "fy": 2,
+    "dolly": 0.006,
+    "dolly_freq": 1,
+    "zoom": "auto"
+  },
+  "layers": [
+    {
+      "name": "01_bg_bokeh",
+      "kind": "plate",
+      "depth": 0.06,
+      "motions": [
+        {
+          "type": "flicker",
+          "mode": "bright",
+          "amp": 0.025,
+          "freq": 1
+        }
+      ]
+    },
+    {
+      "name": "02_cat_body_neck",
+      "kind": "cutout",
+      "depth": 0.36,
+      "motions": [
+        {
+          "type": "breathe",
+          "scale": 0.01,
+          "axis": "both",
+          "freq": 1,
+          "pivot": [
+            0.18,
+            0.88
+          ]
+        },
+        {
+          "type": "float",
+          "ax": 1,
+          "ay": 2.5,
+          "fx": 1,
+          "fy": 1,
+          "phase": 0.35
+        }
+      ]
+    },
+    {
+      "name": "03_cat_ears",
+      "kind": "cutout",
+      "depth": 0.64,
+      "motions": [
+        {
+          "type": "ear_flick",
+          "deg": 8.0,
+          "pivot": [
+            0.71,
+            0.22
+          ],
+          "box": [
+            0.58,
+            0.0,
+            0.96,
+            0.36
+          ],
+          "feather": 0.05,
+          "start": 0.105,
+          "duration": 0.138
+        },
+        {
+          "type": "ear_flick",
+          "deg": -4.0,
+          "pivot": [
+            0.2,
+            0.14
+          ],
+          "box": [
+            0.02,
+            0.0,
+            0.4,
+            0.24
+          ],
+          "feather": 0.05,
+          "start": 0.157,
+          "duration": 0.115
+        }
+      ]
+    },
+    {
+      "name": "04_cat_head",
+      "kind": "cutout",
+      "depth": 0.88,
+      "motions": [
+        {
+          "type": "breathe",
+          "scale": 0.005,
+          "axis": "both",
+          "freq": 1,
+          "pivot": [
+            0.46,
+            0.85
+          ]
+        },
+        {
+          "type": "rock",
+          "deg": 0.83,
+          "freq": 1,
+          "pivot": [
+            0.46,
+            0.85
+          ]
+        },
+        {
+          "type": "float",
+          "ax": 0.7,
+          "ay": 0.9,
+          "fx": 1,
+          "fy": 2,
+          "phase": 0.8,
+          "box": [
+            0.38,
+            0.68,
+            0.72,
+            0.98
+          ],
+          "feather": 0.08
+        },
+        {
+          "type": "gaze",
+          "mask": "05_cat_eyes_glint",
+          "start": 0.164,
+          "move": 0.052,
+          "hold": 0.296,
+          "dx": -0.065,
+          "dy": -0.028,
+          "return": 0.049
+        },
+        {
+          "type": "blink",
+          "mask": "05_cat_eyes_glint",
+          "start": 0.487,
+          "close": 0.05,
+          "hold": 0.014,
+          "open": 0.081
+        }
+      ]
+    },
+    {
+      "name": "06_whiskers_vibrissae",
+      "kind": "cutout",
+      "depth": 0.88,
+      "opacity": 0.47,
+      "motions": [
+        {
+          "type": "breathe",
+          "scale": 0.005,
+          "axis": "both",
+          "freq": 1,
+          "pivot": [
+            0.46,
+            0.85
+          ]
+        },
+        {
+          "type": "rock",
+          "deg": 0.83,
+          "freq": 1,
+          "pivot": [
+            0.46,
+            0.85
+          ]
+        },
+        {
+          "type": "cloth_ripple",
+          "amp": 3.33,
+          "freq": 2,
+          "waves": 0.85,
+          "anchor": "right",
+          "box": [
+            0.0,
+            0.62,
+            0.51,
+            1.0
+          ],
+          "feather": 0.03
+        },
+        {
+          "type": "cloth_ripple",
+          "amp": 2.65,
+          "freq": 2,
+          "waves": 0.85,
+          "anchor": "left",
+          "phase": 1.1,
+          "box": [
+            0.6,
+            0.68,
+            0.98,
+            1.0
+          ],
+          "feather": 0.03
+        },
+        {
+          "type": "sway",
+          "amp": 2.76,
+          "freq": 2,
+          "waves": 0.8,
+          "anchor": "bottom",
+          "phase": 0.6,
+          "box": [
+            0.64,
+            0.0,
+            0.96,
+            0.38
+          ],
+          "feather": 0.03
+        },
+        {
+          "type": "sway",
+          "amp": 1.96,
+          "freq": 2,
+          "waves": 0.75,
+          "anchor": "bottom",
+          "phase": 2.1,
+          "box": [
+            0.34,
+            0.0,
+            0.58,
+            0.32
+          ],
+          "feather": 0.03
+        },
+        {
+          "type": "sway",
+          "amp": 1.73,
+          "freq": 2,
+          "waves": 0.8,
+          "anchor": "right",
+          "phase": 1.6,
+          "box": [
+            0.0,
+            0.44,
+            0.18,
+            0.62
+          ],
+          "feather": 0.03
+        }
+      ]
+    }
+  ],
+  "crf": 16,
+  "all_intra": true
+}

@@ -1,0 +1,128 @@
+{
+  "fps": 60,
+  "width": 1080,
+  "height": 1440,
+  "output": "output/stagecraft_demo.mp4",
+  "fade_out_sec": 0.8,
+  "scenes": [
+    {
+      "id": "scene_01_entrance",
+      "dir": "assets/scene_01",
+      "duration": 5.5,
+      "camera": {
+        "zoom_start": 1.04,
+        "zoom_end": 1.15,
+        "pan_x": [-18, 22],
+        "pan_y": [8, -8],
+        "vignette": 0.30,
+        "ease": "ease_in_out"
+      },
+      "layers": [
+        { "name": "01_sky_plate", "kind": "plate", "depth": 0.08, "motions": [] },
+        { "name": "02_mid_mountains", "kind": "cutout", "depth": 0.42, "motions": [] },
+        {
+          "name": "03_actor_pose_a",
+          "kind": "prop",
+          "depth": 1.02,
+          "keyframes": [
+            { "t": 0.0, "x": -340, "y": 20, "scale": 0.92, "opacity": 0.0 },
+            { "t": 1.6, "x": 0,    "y": 0,  "scale": 1.00, "opacity": 1.0, "ease": "ease_out" },
+            { "t": 5.5, "x": 18,   "y": -4, "scale": 1.02, "opacity": 1.0, "ease": "linear" }
+          ],
+          "motions": [
+            { "type": "cloth_ripple", "amp": 12.0, "hz": 1.1, "anchor": "left", "box": [0.45, 0.45, 0.95, 0.80] }
+          ]
+        },
+        {
+          "name": "04_fg_left_branch",
+          "kind": "cutout",
+          "depth": 1.45,
+          "enter_at": 0.6,
+          "fade_in": 0.8,
+          "x_track": [-180, 0],
+          "ease": "ease_out",
+          "motions": [{ "type": "sway", "amp": 10.0, "hz": 0.6, "anchor": "left" }]
+        }
+      ],
+      "overlays": [
+        {
+          "type": "editorial_card",
+          "text": "CHAPTER I · ARRIVAL",
+          "start": 1.4,
+          "end": 5.0,
+          "x": 0.5,
+          "y": 0.13,
+          "font_size": 34
+        }
+      ]
+    },
+    {
+      "id": "scene_02_gate_open_finale",
+      "dir": "assets/scene_02",
+      "duration": 6.5,
+      "transition_in": { "type": "mist_glide", "duration": 0.9, "direction": "left", "tint": [236, 232, 224] },
+      "camera": {
+        "zoom_start": 1.16,
+        "zoom_end": 1.03,
+        "pan_x": [24, -18],
+        "pan_y": [-10, 10],
+        "vignette": 0.34,
+        "ease": "ease_out"
+      },
+      "layers": [
+        { "name": "01_horizon_plate", "kind": "plate", "depth": 0.08, "motions": [] },
+        {
+          "name": "02_traveler_boat",
+          "kind": "prop",
+          "depth": 0.82,
+          "x_track": [-240, 200],
+          "y_track": [90, -30],
+          "scale_track": [1.18, 0.72],
+          "ease": "ease_in_out",
+          "motions": [
+            { "type": "rock", "deg": 1.8, "hz": 0.6 },
+            { "type": "float", "ay": 5.0, "hz": 0.7 }
+          ]
+        },
+        {
+          "name": "03_fg_cliff_left",
+          "kind": "cutout",
+          "depth": 1.45,
+          "x_track": [0, -340],
+          "ease": "ease_out",
+          "motions": []
+        },
+        {
+          "name": "04_fg_cliff_right",
+          "kind": "cutout",
+          "depth": 1.45,
+          "x_track": [0, 340],
+          "ease": "ease_out",
+          "motions": []
+        }
+      ],
+      "overlays": [
+        {
+          "type": "starfield_sweep",
+          "start": 1.6,
+          "end": 6.5,
+          "sweep_dur": 2.4,
+          "p0": [0.06, 0.62],
+          "p1": [0.94, 0.20],
+          "count": 180
+        },
+        {
+          "type": "title_reveal",
+          "text": "THE JOURNEY",
+          "subtitle": "2026",
+          "orientation": "horizontal",
+          "start": 2.5,
+          "end": 6.5,
+          "x": 0.50,
+          "y": 0.32,
+          "font_size": 76
+        }
+      ]
+    }
+  ]
+}

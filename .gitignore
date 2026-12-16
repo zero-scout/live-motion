@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.zip
+*.mp4
+first-run/
+output/
+.DS_Store
+Thumbs.db
