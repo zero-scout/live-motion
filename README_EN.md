@@ -2,6 +2,14 @@
 
 Turn a still illustration into a seamless loop and an Android Motion Photo. The agent plans the layers and movement. Local Python scripts align the layers, render the frames and check the loop.
 
+> [!IMPORTANT]
+> **To reproduce the video's automatic layer extraction, your agent needs access to Nano Banana 3.**
+>
+> - **Antigravity** uses its [built-in image tool](https://antigravity.google/blog/nano-banana-3/) to extract layers and fill occlusions. Check model access and available quota for your account.
+> - **Other agents** need a [Gemini API](https://ai.google.dev/gemini-api/docs/image-generation) integration for `gemini-nano-banana-3` or a tool already connected to that model. The agent must be able to submit the source image and save the resulting layers. Installing the skill does not configure API access or include credentials or quota.
+>
+> You can use existing PNG layers, run the paper boat demo or package an existing MP4 without Nano Banana 3.
+
 **[Download live-motion.zip](https://github.com/zero-scout/live-motion/releases/latest/download/live-motion.zip)** · [中文说明](README.md)
 
 | Cloud on a clothesline | Tide in the washer | A river of sound |
@@ -11,6 +19,19 @@ Turn a still illustration into a seamless loop and an Android Motion Photo. The 
 All three pieces were tuned by hand. The GIFs are reduced-frame-rate previews. The original art, project layers and custom animation scripts for these three pieces are not bundled.
 
 ## Use it in Antigravity
+
+**Install from the repository link**
+
+Open the target project and paste both lines into Gemini.
+
+```text
+https://github.com/zero-scout/live-motion
+Install this skill in the current project only. Download live-motion.zip from the latest stable release, verify it against SHA256SUMS.txt and extract it into .agents/skills/. Stop if the destination already exists. Check that .agents/skills/live-motion/SKILL.md is next to scripts/. Report missing Python dependencies or FFmpeg with libx264 and leave global settings unchanged.
+```
+
+Once installed, skip to step 3. If Gemini cannot access GitHub, download the ZIP manually.
+
+**Manual download**
 
 1. Download **live-motion.zip** from the [latest release](https://github.com/zero-scout/live-motion/releases/latest). GitHub's automatic source archive has a different folder layout.
 2. Extract the ZIP into `.agents/skills/` at your project root. If a copy exists, check it before replacing anything. You should see `.agents/skills/live-motion/SKILL.md` next to the `scripts/` directory.

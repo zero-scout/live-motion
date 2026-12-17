@@ -2,6 +2,14 @@
 
 **把一张插画做成能循环播放的实况图。** 给 Antigravity 里的 Gemini 一张图，让它规划拆层、处理遮挡、写动画代码，再用本地脚本渲染和检查循环。
 
+> [!IMPORTANT]
+> **复现视频里的自动拆层，需要能调用 Nano Banana 3。**
+>
+> - **Antigravity** 用[内置图片工具](https://antigravity.google/blog/nano-banana-3/)拆层和补底。请确认当前账号能使用 Nano Banana 3，且有可用额度。
+> - **其他 Agent** 需自行接入 [Gemini API](https://ai.google.dev/gemini-api/docs/image-generation) 的 `gemini-nano-banana-3`，或提供已接入该模型的工具。Agent 需要能提交原图并保存返回的图层。安装 Skill 不会自动配置 API，也不附带密钥或额度。
+>
+> **已有分层 PNG、运行[纸船示例](#先试纸船)或封装现成 MP4** 都可以跳过生图，无需 Nano Banana 3。
+
 **[下载 live-motion.zip](https://github.com/zero-scout/live-motion/releases/latest/download/live-motion.zip)** · [English](README_EN.md) · [无 API 示例](#先试纸船)
 
 | 今天晒云 | 洗衣机里的潮汐 | 听见一条河 |
@@ -11,6 +19,19 @@
 这三幅作品都经过人工细调。网页预览为降帧 GIF，成片按 60 fps 渲染。仓库提供工具和可运行示例，未包含三幅作品的原画、分层工程和专用动画脚本。
 
 ## 在 Antigravity 里安装
+
+**跟着视频安装**
+
+在 Antigravity 打开目标项目，将仓库链接和这句话一起发给 Gemini。
+
+```text
+https://github.com/zero-scout/live-motion
+帮我把这个 Skill 装到当前项目里。请从这个仓库的最新正式 Release 下载 live-motion.zip，核对 SHA256SUMS.txt，解压到 .agents/skills/。如果有同名目录先停下。确认 .agents/skills/live-motion/SKILL.md 和 scripts/ 在同一层，检查 Python、依赖和带 libx264 的 FFmpeg，缺什么先告诉我，不改全局配置。
+```
+
+安装完成后直接看下面第 3 步。如果 Gemini 无法访问 GitHub，按下面的步骤手动下载安装包。
+
+**手动下载**
 
 1. 从 [Releases](https://github.com/zero-scout/live-motion/releases/latest) 下载 **live-motion.zip**，放到要使用的项目根目录。GitHub 自动生成的 Source code 压缩包目录结构不同。
 2. 在 Antigravity 打开该项目，将下面这段话发给 Gemini。
