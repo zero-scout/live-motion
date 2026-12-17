@@ -17,6 +17,8 @@ description: >-
 
 ## 单图任务的执行约定
 
+**选拆层工具**。已有图层直接核验。Antigravity 优先内置 Nano Banana 3。其他 Agent 从单图自动拆层时直接使用随包的 [Nano 3 调用脚本](references/nano3.md)，无需另写 HTTP 客户端。先运行 `python "<skill_dir>/scripts/nano3.py"` 离线检查凭据是否存在，切勿打印密钥或要求用户发到聊天里。脚本只读环境变量，未提供密钥时说明配置方法，或接收现成 PNG。切换服务、上传图片及可能产生费用的请求须先得到授权。内置工具限流时不要自动切换 API。
+
 拿到一张静图并要求制作 Live 动图时走 Mode A。从本文件所在目录读取脚本与参考，先检查 Python、numpy、OpenCV、Pillow 和带 libx264 的 ffmpeg。把所有新文件写到独立的场景目录。原始图片只读。先看图，再准备输入、设计拆层、调用可用的图像工具、核对透明边缘、渲染、检查成片并交付。若用户仅要求计划或拆层，按所要求的阶段停下。
 
 在 Antigravity 需要生成图层时，优先使用客户端内置 Nano Banana 3。每层从同一张 source.png 开始，原始响应按真实扩展名保存在 layers/raw。记录真实工具、调用次数与文件名，遇到容量不足或额外付费提示时保留已有结果并报告。不要擅自切换 API 或伪造图层。已有完整分层直接进入核验。
@@ -24,6 +26,8 @@ description: >-
 在 plan.json 写入 scene 和 layers 数组。每项写 name、kind、raw（相对场景目录）和 depth。示例为 `{"name":"00_plate","kind":"plate","raw":"layers/raw/00_plate.jpg","depth":0.4}`。运动层与贴合部件另记像素锚点和动作关系。先独立判断主动作，再选择通用 motion.json 或 [专项场景代码](references/scene-code.md)。两条路径都必须交付可重跑的配置或脚本、真实 MP4 和检查结果。不要只输出提示词或让用户代写代码。仅导出 MP4 时明确手机实况与发布尚未验证。
 
 ### 有生图次数上限时
+
+下面手动预约只适用于脚本以外的工具。`nano3.py --send` 内部已经调用 reserve，一次请求可能生成 3–6 张图，不能把请求上限当作图片或费用上限。
 
 按用户的上限 N 排序，先取主动作和补洞所需图层。能从已有素材或代码得到的效果不用生图。每次发起前，串行执行 `python <skill_dir>/scripts/reserve.py <scene_dir> N 层名`，成功后只发一次、只要一稿。工具返回后，在 notes.md 按序记结果、错误码、产出和采用文件。失败、超时和重试均占次数，不清空 attempts，也不另开目录重置同一任务的预算。命令失败即停止发起请求，用已有素材继续可做的工作，列出缺层。
 
@@ -58,7 +62,7 @@ Read [`references/layer-planning.md`](references/layer-planning.md) and [`refere
 ### Step 3 · Acquire RGBA Layers (Multi-Backend Compatible)
 Choose whichever layer source fits your environment (detailed templates in [`references/layer-planning.md`](references/layer-planning.md)):
 1. **Native RGBA extraction**. Use the available built-in tool and verify actual dimensions and alpha for each result.
-2. **External image tools**. Only use an external provider when the user chooses it and the tool is available. Check limits and cost before sending an image.
+2. **Bundled Gemini API client**. Follow [Nano Banana 3](references/nano3.md) for a 3–6 layer plan. Run `python "<skill_dir>/scripts/nano3.py" "<scene_dir>"` offline first. Only after authorization for upload and possible billing, append `--send` for one request. On success run Step 4. On failure stop and report, without retrying or switching providers.
 3. **Bring-Your-Own-Layers (Photoshop / Procreate / ComfyUI / PSD export / Pre-extracted Nano Banana 3 PNGs)**: Drop PNGs directly into `<scene_dir>/layers/raw/`.
 
 > **Codex / Pre-Extracted Layers Fast Track (No Image-Gen Tool Needed)**:

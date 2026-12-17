@@ -6,7 +6,7 @@
 > **复现视频里的自动拆层，需要能调用 Nano Banana 3。**
 >
 > - **Antigravity** 用[内置图片工具](https://antigravity.google/blog/nano-banana-3/)拆层和补底。请确认当前账号能使用 Nano Banana 3，且有可用额度。
-> - **其他 Agent** 需自行接入 [Gemini API](https://ai.google.dev/gemini-api/docs/image-generation) 的 `gemini-nano-banana-3`，或提供已接入该模型的工具。Agent 需要能提交原图并保存返回的图层。安装 Skill 不会自动配置 API，也不附带密钥或额度。
+> - **其他 Agent** 从 v1.1.0 起已内置 [Nano 3 API 调用脚本](references/nano3.md)。安装后给 Agent 配置自己的 `GEMINI_API_KEY` 即可调用，无需另写接口。密钥和额度由使用者提供。已通过离线模拟测试，**尚未实测付费调用**。
 >
 > **已有分层 PNG、运行[纸船示例](#先试纸船)或封装现成 MP4** 都可以跳过生图，无需 Nano Banana 3。
 
@@ -17,6 +17,14 @@
 | ![女孩伸手够晾衣绳上的云](assets/preview/cloud.gif) | ![纸船迎着洗衣机里的海浪](assets/preview/tide.gif) | ![河水从留声机的喇叭口流出](assets/preview/river.gif) |
 
 这三幅作品都经过人工细调。网页预览为降帧 GIF，成片按 60 fps 渲染。仓库提供工具和可运行示例，未包含三幅作品的原画、分层工程和专用动画脚本。
+
+## 其他 Agent 怎么用
+
+将下方安装要求交给能运行 Python 的 Agent。先在 [Google AI Studio](https://aistudio.google.com/apikey) 获取有模型权限的密钥，在 Agent 的环境变量中配置 `GEMINI_API_KEY`，不要把密钥发到聊天里。
+
+> 从 https://github.com/zero-scout/live-motion 的最新正式 Release 下载 live-motion.zip 并校验 SHA256SUMS.txt。安装到你能发现的当前项目 Skill 目录，遇到同名目录先停下。检查 Python 3.11、requirements.txt 和带 libx264 的 FFmpeg，并运行包内 scripts/nano3.py 检查密钥是否可见。不要显示密钥。
+
+装好后附上插画，告诉 Agent「用 live-motion 把这张图做成实况。先给我看拆层计划，等我同意后再上传图片调用 Nano 3」。一次请求可以返回 3–6 层，Google 可能按用量计费。详见[操作示例](references/nano3.md)。
 
 ## 在 Antigravity 里安装
 

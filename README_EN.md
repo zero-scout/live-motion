@@ -6,7 +6,7 @@ Turn a still illustration into a seamless loop and an Android Motion Photo. The 
 > **To reproduce the video's automatic layer extraction, your agent needs access to Nano Banana 3.**
 >
 > - **Antigravity** uses its [built-in image tool](https://antigravity.google/blog/nano-banana-3/) to extract layers and fill occlusions. Check model access and available quota for your account.
-> - **Other agents** need a [Gemini API](https://ai.google.dev/gemini-api/docs/image-generation) integration for `gemini-nano-banana-3` or a tool already connected to that model. The agent must be able to submit the source image and save the resulting layers. Installing the skill does not configure API access or include credentials or quota.
+> - **Other agents** can use the [bundled Gemini API client](references/nano3.md) from v1.1.0. Set your own `GEMINI_API_KEY` in the agent environment. Credentials and quota are not included. **Tested with mock responses only. No paid API call has been verified.**
 >
 > You can use existing PNG layers, run the paper boat demo or package an existing MP4 without Nano Banana 3.
 
@@ -17,6 +17,10 @@ Turn a still illustration into a seamless loop and an Android Motion Photo. The 
 | ![A child reaches for a cloud](assets/preview/cloud.gif) | ![A paper boat rides a wave](assets/preview/tide.gif) | ![A river flows from a gramophone](assets/preview/river.gif) |
 
 All three pieces were tuned by hand. The GIFs are reduced-frame-rate previews. The original art, project layers and custom animation scripts for these three pieces are not bundled.
+
+## Other agents
+
+Install the latest verified release ZIP in the project's skill directory. The agent needs Python 3.11, the packages in requirements.txt and FFmpeg with libx264. Get a key from [Google AI Studio](https://aistudio.google.com/apikey), keep it out of chat and set it in the agent environment. Run `python scripts/nano3.py` from the skill directory to check visibility offline. Attach an illustration and ask the agent to plan the layers first. Approve the upload to Google and possible charges before sending. A single request can produce 3–6 images.
 
 ## Use it in Antigravity
 
